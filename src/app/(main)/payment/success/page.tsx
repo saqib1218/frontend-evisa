@@ -125,7 +125,7 @@ function PaymentSuccessContent() {
             <Loader2 style={{ width: "48px", height: "48px", color: "var(--primary)" }} />
             <p style={{ fontSize: "20px", fontWeight: 500, color: "var(--text-heading)" }}>Payment still processing</p>
             <p style={{ fontSize: "16px", color: "var(--text-body)" }}>
-              We&apos;re still confirming your payment with Revolut. This can take a few minutes — please check back shortly or contact support if this persists.
+              We&apos;re still confirming your payment with Whop. This can take a few minutes — please check back shortly or contact support if this persists.
             </p>
           </>
         )}
