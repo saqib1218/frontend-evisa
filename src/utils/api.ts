@@ -99,8 +99,31 @@ export const api = {
     status: "pending" | "paid" | "failed";
     applicantId?: string;
     referenceNumber?: string;
+    applicants?: {
+      applicantId: string;
+      firstName: string;
+      lastName: string;
+      passportImageUrl: string;
+      personalPhotoUrl: string;
+    }[];
   }> {
     return request(`/payments/status/${encodeURIComponent(sessionId)}`);
+  },
+
+  async submitApplicantDocuments(payload: {
+    sessionId: string;
+    documents: {
+      applicantId: string;
+      passportImageUrl: string;
+      personalPhotoUrl: string;
+      imageConsent: boolean;
+      photoConsent: boolean;
+    }[];
+  }): Promise<{ success: boolean }> {
+    return request("/payments/documents", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
   },
 
   async trackApplication(applicantId: string, email: string) {

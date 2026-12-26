@@ -4,7 +4,6 @@ import { Suspense, useEffect, useState, useRef } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { X, Loader2 } from "lucide-react";
 import { api } from "@/utils/api";
-import SuccessModal from "@/app/(main)/apply/Models/SuccessModal/SuccessModal";
 
 type PaymentState = "checking" | "paid" | "pending" | "failed" | "error";
 
@@ -51,8 +50,6 @@ function PaymentSuccessContent() {
   const sessionId = searchParams.get("session_id");
 
   const [state, setState] = useState<PaymentState>("checking");
-  const [applicantId, setApplicantId] = useState<string | null>(null);
-  const [referenceNumber, setReferenceNumber] = useState<string | null>(null);
   const attemptsRef = useRef(0);
 
   useEffect(() => {
@@ -69,8 +66,6 @@ function PaymentSuccessContent() {
         if (cancelled) return;
 
         if (result.status === "paid") {
-          setApplicantId(result.applicantId || null);
-          setReferenceNumber(result.referenceNumber || null);
           setState("paid");
           return;
         }
@@ -99,13 +94,21 @@ function PaymentSuccessContent() {
     };
   }, [sessionId]);
 
+  useEffect(() => {
+    if (state === "paid" && sessionId) {
+      router.replace(`/payment/documents?session_id=${encodeURIComponent(sessionId)}`);
+    }
+  }, [state, sessionId, router]);
+
   if (state === "paid") {
     return (
-      <SuccessModal
-        applicantId={applicantId || ""}
-        referenceNumber={referenceNumber || ""}
-        onClose={() => router.push("/")}
-      />
+      <main style={{ minHeight: "60vh" }}>
+        <ModalShell>
+          <Loader2 style={{ width: "48px", height: "48px", color: "var(--primary)" }} className="animate-spin" />
+          <p style={{ fontSize: "20px", fontWeight: 500, color: "var(--text-heading)" }}>Payment confirmed!</p>
+          <p style={{ fontSize: "16px", color: "var(--text-body)" }}>Redirecting to document upload...</p>
+        </ModalShell>
+      </main>
     );
   }
 

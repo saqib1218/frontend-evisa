@@ -25,14 +25,14 @@ import { countries, type Country } from "@/data/countries";
 import { api } from "@/utils/api";
 import { useToast, ToastContainer } from "@/utils/toast";
 
-// NOTE: Passport, Passport image, and Your photo steps are re-enabled per request.
+// NOTE: Passport image + Your photo uploads are now collected AFTER payment
+// on the payment/documents page. The pre-payment flow only collects the
+// passport details step, so steps 2 (Passport image) and 3 (Your photo) are
+// skipped — the render blocks for them are kept but never reached.
 const ENABLE_PASSPORT_PHOTO_STEPS = true;
 
-// Full step list (kept for when the steps are re-enabled):
-// const steps = ["Applicant", "Passport", "Passport image", "Your photo", "Review", "Payment"];
-const steps = ENABLE_PASSPORT_PHOTO_STEPS
-  ? ["Applicant", "Passport", "Passport image", "Your photo", "Review", "Payment"]
-  : ["Applicant", "Review", "Payment"];
+// Internal step ids stay the same: 0=Applicant, 1=Passport, 4=Review, 5=Payment.
+const steps = ["Applicant", "Passport", "Review", "Payment"];
 
 const labelStyle = {
   fontSize: "18px",
@@ -297,9 +297,8 @@ export default function ApplyPage() {
   // Maps the real currentStep value (which still uses 0=Applicant,1=Passport,2=Passport image,
   // 3=Your photo,4=Review,5=Payment internally) to the index within the visible `steps` array,
   // since steps 1-3 are currently skipped/disabled.
-  const stepDisplayIndex = ENABLE_PASSPORT_PHOTO_STEPS
-    ? currentStep
-    : currentStep === 0 ? 0 : currentStep === 4 ? 1 : 2;
+  const stepDisplayIndex =
+    currentStep === 0 ? 0 : currentStep === 1 ? 1 : currentStep === 4 ? 2 : 3;
   const [showErrors, setShowErrors] = useState(false);
   const topRef = useRef<HTMLDivElement>(null);
 
@@ -1965,12 +1964,7 @@ export default function ApplyPage() {
                   <button
                     onClick={() => {
                       if (!canGoToPassport) { setShowErrors(true); return; }
-                      if (ENABLE_PASSPORT_PHOTO_STEPS) {
-                        goToPassportStep();
-                      } else {
-                        // Passport, Passport image, and Your photo steps are disabled — skip straight to Review.
-                        goToReviewStep();
-                      }
+                      goToPassportStep();
                     }}
                     className="flex items-center justify-center order-1 md:order-2 w-full md:w-auto md:max-w-[283px]"
                     style={{
@@ -2019,7 +2013,8 @@ export default function ApplyPage() {
                   <button
                     onClick={() => {
                       if (!canGoToImage) { setShowErrors(true); return; }
-                      goToImageStep();
+                      // Image steps moved post-payment — passport details go straight to Review.
+                      goToReviewStep();
                     }}
                     className="flex items-center justify-center order-1 md:order-2 w-full md:w-auto md:max-w-[283px]"
                     style={{
@@ -2039,7 +2034,7 @@ export default function ApplyPage() {
                       cursor: "pointer",
                     }}
                   >
-                    Continue to passport image
+                    Continue to review
                     <ArrowRight style={{ width: "20px", height: "20px" }} />
                   </button>
                 </>
@@ -2144,7 +2139,7 @@ export default function ApplyPage() {
               ) : currentStep === 4 ? (
                 <>
                   <button
-                    onClick={() => { setShowErrors(false); setCurrentStep(ENABLE_PASSPORT_PHOTO_STEPS ? 3 : 0); }}
+                    onClick={() => { setShowErrors(false); setCurrentStep(1); }}
                     className="flex items-center justify-center order-2 md:order-1 w-full md:w-auto"
                     style={{
                       height: "48px",
