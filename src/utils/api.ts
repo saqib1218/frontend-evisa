@@ -95,7 +95,7 @@ export const api = {
     });
   },
 
-  async getPaymentStatus(sessionId: string): Promise<{
+  async getPaymentStatus(sessionId: string, paymentId?: string | null): Promise<{
     status: "pending" | "paid" | "failed";
     testMode?: boolean;
     applicantId?: string;
@@ -108,7 +108,8 @@ export const api = {
       personalPhotoUrl: string;
     }[];
   }> {
-    return request(`/payments/status/${encodeURIComponent(sessionId)}`);
+    const query = paymentId ? `?paymentId=${encodeURIComponent(paymentId)}` : "";
+    return request(`/payments/status/${encodeURIComponent(sessionId)}${query}`);
   },
 
   async submitApplicantDocuments(payload: {

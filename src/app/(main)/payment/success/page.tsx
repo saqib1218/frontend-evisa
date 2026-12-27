@@ -48,6 +48,7 @@ function PaymentSuccessContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const sessionId = searchParams.get("session_id");
+  const paymentId = searchParams.get("payment") || searchParams.get("payment_id");
 
   const [state, setState] = useState<PaymentState>("checking");
   const [testMode, setTestMode] = useState(false);
@@ -63,7 +64,7 @@ function PaymentSuccessContent() {
 
     const poll = async () => {
       try {
-        const result = await api.getPaymentStatus(sessionId);
+        const result = await api.getPaymentStatus(sessionId, paymentId);
         if (cancelled) return;
 
         if (result.status === "paid") {
@@ -94,7 +95,7 @@ function PaymentSuccessContent() {
     return () => {
       cancelled = true;
     };
-  }, [sessionId]);
+  }, [sessionId, paymentId]);
 
   useEffect(() => {
     if (state === "paid" && sessionId && !testMode) {
