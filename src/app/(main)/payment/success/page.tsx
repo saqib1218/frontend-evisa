@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect, useState, useRef } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import { X, Loader2 } from "lucide-react";
+import { X, Loader2, Check, ArrowRight } from "lucide-react";
 import { api } from "@/utils/api";
 
 type PaymentState = "checking" | "paid" | "pending" | "failed" | "error";
@@ -50,6 +50,7 @@ function PaymentSuccessContent() {
   const sessionId = searchParams.get("session_id");
 
   const [state, setState] = useState<PaymentState>("checking");
+  const [testMode, setTestMode] = useState(false);
   const attemptsRef = useRef(0);
 
   useEffect(() => {
@@ -66,6 +67,7 @@ function PaymentSuccessContent() {
         if (cancelled) return;
 
         if (result.status === "paid") {
+          setTestMode(Boolean(result.testMode));
           setState("paid");
           return;
         }
@@ -95,10 +97,55 @@ function PaymentSuccessContent() {
   }, [sessionId]);
 
   useEffect(() => {
-    if (state === "paid" && sessionId) {
+    if (state === "paid" && sessionId && !testMode) {
       router.replace(`/payment/documents?session_id=${encodeURIComponent(sessionId)}`);
     }
-  }, [state, sessionId, router]);
+  }, [state, sessionId, router, testMode]);
+
+  if (state === "paid" && testMode && sessionId) {
+    return (
+      <main style={{ minHeight: "60vh" }}>
+        <ModalShell>
+          <div
+            style={{
+              width: "64px",
+              height: "64px",
+              borderRadius: "50%",
+              background: "var(--success-text)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <Check style={{ width: "32px", height: "32px", color: "var(--hero-text)" }} />
+          </div>
+          <p style={{ fontSize: "20px", fontWeight: 500, color: "var(--text-heading)" }}>Payment successful</p>
+          <p style={{ fontSize: "16px", color: "var(--text-body)" }}>
+            Test mode — no payment was taken. Continue to upload the passport image and photo for each traveller.
+          </p>
+          <button
+            onClick={() => router.replace(`/payment/documents?session_id=${encodeURIComponent(sessionId)}`)}
+            className="flex items-center justify-center"
+            style={{
+              height: "48px",
+              gap: "8px",
+              borderRadius: "999px",
+              padding: "12px 24px",
+              background: "var(--primary)",
+              color: "var(--hero-text)",
+              fontSize: "16px",
+              fontWeight: 500,
+              border: "none",
+              cursor: "pointer",
+            }}
+          >
+            Continue
+            <ArrowRight style={{ width: "20px", height: "20px" }} />
+          </button>
+        </ModalShell>
+      </main>
+    );
+  }
 
   if (state === "paid") {
     return (

@@ -97,6 +97,7 @@ export const api = {
 
   async getPaymentStatus(sessionId: string): Promise<{
     status: "pending" | "paid" | "failed";
+    testMode?: boolean;
     applicantId?: string;
     referenceNumber?: string;
     applicants?: {
