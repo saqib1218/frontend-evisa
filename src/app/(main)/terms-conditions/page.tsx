@@ -322,6 +322,12 @@ export default function TermsConditionsPage() {
                 We may update these Terms from time to time. Changes will be posted on this page with a revised &quot;Last updated&quot; date. Continued use of our Website or Services after changes are posted constitutes your acceptance of the updated Terms.
               </p>
             </div>
+
+            <div style={{ marginTop: "32px", paddingTop: "24px", borderTop: "1px solid var(--form-border)" }}>
+              <p style={bodyStyle}>Company Number 17412830</p>
+              <p style={bodyStyle}>Avenza Solutions LTD</p>
+              <p style={bodyStyle}>Address: 12 Chequers orchard, Iver, SL0 9NH</p>
+            </div>
           </div>
         </div>
       </div>

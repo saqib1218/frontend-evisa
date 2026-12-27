@@ -25,8 +25,8 @@ import { countries, type Country } from "@/data/countries";
 import { api } from "@/utils/api";
 import { useToast, ToastContainer } from "@/utils/toast";
 
-// NOTE: Passport image + Your photo uploads are now collected AFTER payment
-// on the payment/documents page. The pre-payment flow only collects the
+// NOTE: Passport image + Your photo are no longer collected on the website;
+// they are requested by email after payment. The flow only collects the
 // passport details step, so steps 2 (Passport image) and 3 (Your photo) are
 // skipped — the render blocks for them are kept but never reached.
 const ENABLE_PASSPORT_PHOTO_STEPS = true;

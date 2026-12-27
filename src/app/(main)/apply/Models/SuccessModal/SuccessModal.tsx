@@ -64,7 +64,7 @@ export default function SuccessModal({ applicantId, referenceNumber, onClose }: 
 
         {/* Description */}
         <p style={{ fontSize: "16px", fontWeight: 400, lineHeight: "150%", letterSpacing: "-0.01em", color: "var(--text-body)" }}>
-          Your application has been received. Save your Applicant ID to track your status.
+          Your application has been received. Save your Applicant ID to track your status. Please check your email — we will ask you to send your passport image and photo so we can process your application.
         </p>
 
         {/* Applicant ID + Reference */}
