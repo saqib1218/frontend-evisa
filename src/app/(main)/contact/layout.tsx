@@ -3,7 +3,7 @@ import { BreadcrumbSchema } from "@/components/StructuredData/BreadcrumbSchema";
 
 const title = "Contact Us - UK ETA Application Support";
 const description =
-  "Get in touch with eVisa ETA for any questions about your UK Electronic Travel Authorisation application. Our support team is here to help.";
+  "Get in touch with Evisa ETA for any questions about your UK Electronic Travel Authorisation application. Our support team is here to help.";
 const url = "https://evisa-eta.co.uk/contact";
 
 export const metadata: Metadata = {

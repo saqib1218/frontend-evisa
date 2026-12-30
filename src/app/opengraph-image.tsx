@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "eVisa ETA - UK Electronic Travel Authorisation Application";
+export const alt = "Evisa ETA - UK Electronic Travel Authorisation Application";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -27,7 +27,7 @@ export default async function OpengraphImage() {
             letterSpacing: "-0.02em",
           }}
         >
-          eVisa ETA
+          Evisa ETA
         </div>
         <div
           style={{

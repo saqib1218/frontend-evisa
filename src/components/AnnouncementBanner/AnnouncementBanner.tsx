@@ -21,7 +21,7 @@ export default function AnnouncementBanner() {
       }}
     >
       <span className="block text-center">
-        DISCLAIMER: Evisaeta is an independent private consultancy providing application assistance services. We are not affiliated with, endorsed by, or connected to the UK Government or Home Office. Official UK ETAs can be obtained directly from gov.uk without paying our agency service fee.
+        DISCLAIMER: Evisa ETA is an independent private consultancy providing application assistance services. We are not affiliated with, endorsed by, or connected to the UK Government or Home Office. Official UK ETAs can be obtained directly from gov.uk without paying our agency service fee.
       </span>
       <button
         onClick={() => setVisible(false)}

@@ -4,9 +4,9 @@ import Link from "next/link";
 import logo from "@/images/logo.svg";
 
 const stats = [
-  { value: "10,000+", label: "Happy Clients" },
-  { value: "10+", label: "Years Experience" },
-  { value: "98%", label: "Approval Rate" },
+  { value: "Dedicated", label: "Team" },
+  { value: "Experienced", label: "Team Members" },
+  { value: "Real People", label: "Here to Help" },
   { value: "24/7", label: "Support" },
 ];
 
@@ -122,7 +122,7 @@ export default function Footer() {
           <div className="flex flex-col" style={{ gap: "16px", width: "100%" }}>
             <Image
               src={logo}
-              alt="Evisa logo"
+              alt="Evisa ETA logo"
               width={115}
               height={60}
             />
@@ -136,8 +136,36 @@ export default function Footer() {
                 maxWidth: "280px",
               }}
             >
-              Your personalized roadmap for entering, visiting, studying, working, joining family, investing or relocating.
+              We help visitors apply for a UK ETA.
             </p>
+            <div className="flex flex-col" style={{ gap: "8px" }}>
+              <a
+                href="mailto:contact@evisa-eta.co.uk"
+                className="transition-colors hover:!text-primary"
+                style={{
+                  fontSize: "16px",
+                  fontWeight: 400,
+                  lineHeight: "150%",
+                  letterSpacing: "-0.01em",
+                  color: "var(--muted-foreground)",
+                }}
+              >
+                contact@evisa-eta.co.uk
+              </a>
+              <a
+                href="tel:+447428703540"
+                className="transition-colors hover:!text-primary"
+                style={{
+                  fontSize: "16px",
+                  fontWeight: 400,
+                  lineHeight: "150%",
+                  letterSpacing: "-0.01em",
+                  color: "var(--muted-foreground)",
+                }}
+              >
+                +44 7428 703540
+              </a>
+            </div>
             <Link
               href="/apply"
               className="flex items-center justify-center gap-2 rounded-full bg-primary text-white transition-colors hover:bg-primary-hover md:w-auto"
@@ -264,7 +292,20 @@ export default function Footer() {
             marginBottom: "16px",
           }}
         >
-          Copyright © 2026 evisaeta.co.uk, All rights reserved.
+          Copyright © 2026 evisa-eta.co.uk, All rights reserved.
+        </p>
+        <p
+          className="text-center"
+          style={{
+            fontSize: "14px",
+            fontWeight: 400,
+            lineHeight: "150%",
+            letterSpacing: "-0.01em",
+            color: "var(--muted-foreground)",
+            marginBottom: "16px",
+          }}
+        >
+          Avenza Solutions LTD, Company No. 17412830, 12 Chequers Orchard, Iver, SL0 9NH
         </p>
       </div>
       </div>

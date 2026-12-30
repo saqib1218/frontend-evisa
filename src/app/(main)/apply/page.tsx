@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { ChevronRight, ChevronDown, ChevronUp, Trash2, Globe, Check, ArrowRight, ArrowLeft, Plus, Upload, Clock, DollarSign, User, Search } from "lucide-react";
 import DeleteModal from "./Models/Deletemodal/DeleteModal";
+import PaymentNoticeModal from "./Models/PaymentNoticeModal/PaymentNoticeModal";
 import about from "@/images/about.svg";
 import btick from "@/images/btick.svg";
 import pasport1 from "@/images/pasport1.svg";
@@ -770,6 +771,9 @@ export default function ApplyPage() {
 
   const { toasts, showToast, removeToast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showPaymentNotice, setShowPaymentNotice] = useState(false);
+  const [paymentConsent, setPaymentConsent] = useState(false);
+  const [paymentConsentMeta, setPaymentConsentMeta] = useState<{ agreedAt: string; orderRef: string } | null>(null);
 
   const formatDateForApi = (d: { day: string | null; month: string | null; year: string | null } | undefined) => {
     if (!d || !d.day || !d.month || !d.year) return "";
@@ -810,8 +814,12 @@ export default function ApplyPage() {
       processingType: selectedProcessing,
       confirmInfo: reviewConsent.confirmInfo,
       privacyNotice: reviewConsent.privacyNotice,
+      paymentConsent: paymentConsentMeta,
     };
   };
+
+  // Our service charge = what the applicant pays minus the £20 GOV.UK fee (per traveller)
+  const serviceCharge = Math.max(0, grandTotal - 20 * applicantCount);
 
   const handleSubmit = async () => {
     if (isSubmitting) return;
@@ -1884,7 +1892,7 @@ export default function ApplyPage() {
                       {reviewConsent.privacyNotice && <Check style={{ width: "16px", height: "16px", color: "var(--hero-text)" }} />}
                     </div>
                     <p style={{ fontSize: "16px", fontWeight: 400, lineHeight: "150%", letterSpacing: "-0.01em", color: "var(--text-heading)" }}>
-                      I consent to the processing of my personal data as described in the Privacy Notice, and I confirm that I have read and accept the Terms &amp; Conditions. I acknowledge that Service eVisa is a private, independent provider and is not affiliated with the United Kingdom government, that a service fee is charged in addition to the government fee, and that I may apply directly through the official United Kingdom government website. *
+                      I consent to the processing of my personal data as described in the Privacy Notice, and I confirm that I have read and accept the Terms &amp; Conditions. I acknowledge that Evisa ETA is a private, independent provider and is not affiliated with the United Kingdom government, that a service fee is charged in addition to the government fee, and that I may apply directly through the official United Kingdom government website. *
                     </p>
                   </div>
                   {showErrors && !allReviewConsented && (
@@ -1926,6 +1934,40 @@ export default function ApplyPage() {
                       </div>
                     );
                   })}
+
+                  {/* Payment consent checkbox */}
+                  <div className="flex items-start" style={{ gap: "12px", marginTop: "8px" }}>
+                    <div
+                      onClick={() => {
+                        const next = !paymentConsent;
+                        setPaymentConsent(next);
+                        if (next && !paymentConsentMeta) {
+                          setPaymentConsentMeta({
+                            agreedAt: new Date().toISOString(),
+                            orderRef: `EETA-${Date.now().toString(36).toUpperCase()}`,
+                          });
+                        }
+                      }}
+                      style={{
+                        width: "24px",
+                        height: "24px",
+                        borderRadius: "6px",
+                        border: paymentConsent ? "2px solid var(--primary)" : "1px solid var(--form-border)",
+                        background: paymentConsent ? "var(--primary)" : "var(--input-bg)",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        flexShrink: 0,
+                        cursor: "pointer",
+                        marginTop: "2px",
+                      }}
+                    >
+                      {paymentConsent && <Check style={{ width: "16px", height: "16px", color: "var(--hero-text)" }} />}
+                    </div>
+                    <p style={{ fontSize: "16px", fontWeight: 400, lineHeight: "150%", letterSpacing: "-0.01em", color: "var(--text-heading)" }}>
+                      I understand this is a private service, not the UK Government, and I agree to pay the amount
+                    </p>
+                  </div>
 
                 </div>
               )}
@@ -2208,8 +2250,8 @@ export default function ApplyPage() {
                     Back
                   </button>
                   <button
-                    onClick={handleSubmit}
-                    disabled={isSubmitting}
+                    onClick={() => { if (paymentConsent) setShowPaymentNotice(true); }}
+                    disabled={isSubmitting || !paymentConsent}
                     className="flex items-center justify-center order-1 md:order-2 w-full md:w-auto md:max-w-[283px]"
                     style={{
                       width: "100%",
@@ -2220,12 +2262,12 @@ export default function ApplyPage() {
                       paddingBottom: "12px",
                       paddingLeft: "20px",
                       borderRadius: "999px",
-                      background: isSubmitting ? "var(--form-border)" : "var(--primary)",
+                      background: isSubmitting || !paymentConsent ? "var(--form-border)" : "var(--primary)",
                       color: "var(--hero-text)",
                       fontSize: "16px",
                       fontWeight: 500,
                       flexShrink: 0,
-                      cursor: isSubmitting ? "not-allowed" : "pointer",
+                      cursor: isSubmitting || !paymentConsent ? "not-allowed" : "pointer",
                     }}
                   >
                     {isSubmitting ? "Processing..." : "Pay & Submit"}
@@ -2722,6 +2764,14 @@ export default function ApplyPage() {
           )}
         </div>
       </div>
+      {showPaymentNotice && (
+        <PaymentNoticeModal
+          serviceCharge={serviceCharge}
+          isSubmitting={isSubmitting}
+          onCancel={() => { if (!isSubmitting) setShowPaymentNotice(false); }}
+          onConfirm={handleSubmit}
+        />
+      )}
       {deleteModalApplicant !== null && (
         <DeleteModal
           applicantName={getApplicantName(deleteModalApplicant!)}

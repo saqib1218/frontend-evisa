@@ -23,7 +23,7 @@ export default function Header() {
         <Link href="/" className="flex-shrink-0">
           <Image
             src={logo}
-            alt="Evisa logo"
+            alt="Evisa ETA logo"
             width={91.41}
             height={53.1}
             priority
@@ -88,7 +88,7 @@ export default function Header() {
             <div className="flex items-center justify-between p-4 border-b border-border">
               <Image
                 src={logo}
-                alt="Evisa logo"
+                alt="Evisa ETA logo"
                 width={91.41}
                 height={53.1}
               />

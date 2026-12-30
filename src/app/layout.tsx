@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: "UK ETA Application | Apply for UK Electronic Travel Authorisation Online",
-    template: "%s | eVisa ETA",
+    template: "%s | Evisa ETA",
   },
   description:
     "Apply for your UK ETA (Electronic Travel Authorisation) online. Fast, secure, and simple UK ETA application process with expert review and real-time status tracking.",
@@ -28,13 +28,13 @@ export const metadata: Metadata = {
     "UK visa application",
     "apply UK ETA online",
     "UK travel authorisation",
-    "eVisa ETA",
+    "Evisa ETA",
     "visa application online",
     "UK ETA application",
   ],
-  authors: [{ name: "eVisa ETA" }],
-  creator: "eVisa ETA",
-  publisher: "eVisa ETA",
+  authors: [{ name: "Evisa ETA" }],
+  creator: "Evisa ETA",
+  publisher: "Evisa ETA",
   robots: {
     index: true,
     follow: true,
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_GB",
     url: SITE_URL,
-    siteName: "eVisa ETA",
+    siteName: "Evisa ETA",
     title: "UK ETA Application | Apply for UK Electronic Travel Authorisation Online",
     description:
       "Apply for your UK ETA (Electronic Travel Authorisation) online. Fast, secure, and simple UK ETA application process with expert review and real-time status tracking.",
@@ -72,7 +72,7 @@ export const metadata: Metadata = {
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "eVisa ETA",
+  name: "Evisa ETA",
   url: SITE_URL,
   description: "Online UK ETA (Electronic Travel Authorisation) application service with expert review and real-time status tracking.",
   contactPoint: {
@@ -85,7 +85,7 @@ const organizationSchema = {
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: "eVisa ETA",
+  name: "Evisa ETA",
   url: SITE_URL,
   description: "Apply for your UK ETA (Electronic Travel Authorisation) online.",
   potentialAction: {

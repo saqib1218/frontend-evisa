@@ -1,16 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import trueIcon from "@/images/true.svg";
-import falseIcon from "@/images/false.svg";
-
-const tableData = [
-  { feature: "Secure document upload & payment", evisaeta: true, government: true },
-  { feature: "Clear status tracking & email updates", evisaeta: true, government: false },
-  { feature: "Expert review before submission", evisaeta: true, government: false },
-  { feature: "Help from real people around the clock", evisaeta: true, government: false },
-  { feature: "Save and resume anytime", evisaeta: true, government: false },
-];
 
 export default function Advantages() {
   return (
@@ -101,87 +91,6 @@ export default function Advantages() {
         </Link>
       </div>
 
-      {/* Desktop Table */}
-      <div
-        className="mt-8 hidden md:block overflow-hidden"
-        style={{
-          width: "100%",
-          maxWidth: "1360px",
-          borderRadius: "12px",
-          border: "1px solid var(--form-border)",
-        }}
-      >
-        {/* Header */}
-        <div
-          className="flex bg-primary"
-          style={{
-            gap: "96px",
-            padding: "24px",
-            height: "80px",
-            alignItems: "center",
-          }}
-        >
-          <div style={{ flex: 1 }}>
-            <span className="text-white" style={{ fontSize: "16px", fontWeight: 500 }}>
-              Features
-            </span>
-          </div>
-          <div style={{ width: "120px", textAlign: "center" }}>
-            <span className="text-white" style={{ fontSize: "16px", fontWeight: 500 }}>
-              Evisaeta
-            </span>
-          </div>
-          <div style={{ width: "120px", textAlign: "center" }}>
-            <span className="text-white" style={{ fontSize: "16px", fontWeight: 500 }}>
-              Government Portals
-            </span>
-          </div>
-        </div>
-
-        {/* Data rows */}
-        {tableData.map((row, index) => (
-          <div
-            key={index}
-            className="flex"
-            style={{
-              gap: "96px",
-              paddingTop: "16px",
-              paddingRight: "24px",
-              paddingBottom: "16px",
-              paddingLeft: "24px",
-              borderBottom: index < tableData.length - 1 ? "1px solid var(--form-border)" : "none",
-              alignItems: "center",
-            }}
-          >
-            <div style={{ flex: 1 }}>
-              <span
-                style={{
-                  fontSize: "16px",
-                  fontWeight: 400,
-                  lineHeight: "150%",
-                  letterSpacing: "-0.01em",
-                  color: "var(--general)",
-                }}
-              >
-                {row.feature}
-              </span>
-            </div>
-            <div style={{ width: "120px", display: "flex", justifyContent: "center" }}>
-              <Image src={trueIcon} alt="True" width={24} height={24} style={{ width: "24px", height: "24px" }} />
-            </div>
-            <div style={{ width: "120px", display: "flex", justifyContent: "center" }}>
-              <Image
-                src={row.government ? trueIcon : falseIcon}
-                alt={row.government ? "True" : "False"}
-                width={24}
-                height={24}
-                style={{ width: "24px", height: "24px" }}
-              />
-            </div>
-          </div>
-        ))}
-      </div>
-
       {/* Fee breakdown table */}
       <div
         className="mt-8 overflow-hidden"
@@ -209,7 +118,7 @@ export default function Advantages() {
 
         {[
           { component: "Official Government Fee", type: "UK Home Office", amount: "£20 (Official Direct Fee)" },
-          { component: "Agency Assistance Fee", type: "Evisaeta Consultancy", amount: "Service Fee (shown before payment)" },
+          { component: "Agency Assistance Fee", type: "Evisa ETA Consultancy", amount: "Service Fee (shown before payment)" },
           { component: "Total Cost", type: "Combined Service", amount: "Shown before payment" },
         ].map((row, index) => (
           <div
@@ -241,67 +150,6 @@ export default function Advantages() {
         ))}
       </div>
 
-      {/* Mobile Table */}
-      <div
-        className="mt-6 md:hidden overflow-hidden"
-        style={{
-          borderRadius: "12px",
-          border: "1px solid var(--form-border)",
-        }}
-      >
-        {/* Header: only Evisaeta and Government Portals */}
-        <div
-          className="flex bg-primary"
-          style={{
-            padding: "16px",
-            alignItems: "center",
-          }}
-        >
-          <div style={{ flex: 1, textAlign: "center" }}>
-            <span className="text-white" style={{ fontSize: "16px", fontWeight: 500 }}>
-              Evisaeta
-            </span>
-          </div>
-          <div style={{ flex: 1, textAlign: "center" }}>
-            <span className="text-white" style={{ fontSize: "16px", fontWeight: 500 }}>
-              Government Portals
-            </span>
-          </div>
-        </div>
-
-        {/* Mobile data rows: feature text + two icons */}
-        {tableData.map((row, index) => (
-          <div
-            key={index}
-            className="flex flex-col"
-            style={{
-              paddingTop: "16px",
-              paddingRight: "16px",
-              paddingBottom: "16px",
-              paddingLeft: "16px",
-              borderBottom: index < tableData.length - 1 ? "1px solid var(--form-border)" : "none",
-            }}
-          >
-            <div className="flex">
-              <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center" }}>
-                <Image src={trueIcon} alt="True" width={24} height={24} style={{ width: "24px", height: "24px" }} />
-              </div>
-              <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center" }}>
-                <Image
-                  src={row.government ? trueIcon : falseIcon}
-                  alt={row.government ? "True" : "False"}
-                  width={24}
-                  height={24}
-                  style={{ width: "24px", height: "24px" }}
-                />
-              </div>
-            </div>
-            <span style={{ fontSize: "14px", fontWeight: 400, color: "var(--general)", marginTop: "8px", textAlign: "center" }}>
-              {row.feature}
-            </span>
-          </div>
-        ))}
-      </div>
     </div>
   );
 }

@@ -287,6 +287,50 @@ export default function ContactPage() {
             </button>
           </div>
         </div>
+
+        {/* Contact details */}
+        <div className="mx-auto mt-8 flex flex-col md:flex-row items-center justify-center" style={{ maxWidth: "898px", gap: "32px" }}>
+          <a
+            href="mailto:contact@evisa-eta.co.uk"
+            className="flex items-center justify-center gap-2 rounded-full transition-colors hover:bg-primary/5"
+            style={{
+              height: "48px",
+              gap: "8px",
+              paddingTop: "12px",
+              paddingRight: "20px",
+              paddingBottom: "12px",
+              paddingLeft: "20px",
+              borderRadius: "999px",
+              border: "1px solid var(--form-border)",
+              background: "var(--card)",
+              color: "var(--text-heading)",
+              fontSize: "16px",
+              fontWeight: 500,
+            }}
+          >
+            contact@evisa-eta.co.uk
+          </a>
+          <a
+            href="tel:+447428703540"
+            className="flex items-center justify-center gap-2 rounded-full transition-colors hover:bg-primary/5"
+            style={{
+              height: "48px",
+              gap: "8px",
+              paddingTop: "12px",
+              paddingRight: "20px",
+              paddingBottom: "12px",
+              paddingLeft: "20px",
+              borderRadius: "999px",
+              border: "1px solid var(--form-border)",
+              background: "var(--card)",
+              color: "var(--text-heading)",
+              fontSize: "16px",
+              fontWeight: 500,
+            }}
+          >
+            +44 7428 703540
+          </a>
+        </div>
       </div>
 
       {/* Success Popup */}

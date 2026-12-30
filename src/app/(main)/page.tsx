@@ -115,7 +115,7 @@ export default function Home() {
                   color: "var(--muted)",
                 }}
               >
-                Applying for your UK Travel takes just a few minutes. Answer a short guided questionnaire, let our specialists review your details, and get your travel authorization approved, often within 15 minutes.
+                Applying for your UK Travel takes just a few minutes. Answer a short guided questionnaire, let our specialists review your details, and get your travel authorization approved. Most people get a quick decision, but allow 3 working days.
               </p>
             </div>
             <Link

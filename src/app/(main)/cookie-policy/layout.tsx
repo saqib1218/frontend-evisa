@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { BreadcrumbSchema } from "@/components/StructuredData/BreadcrumbSchema";
 
 const title = "Cookie Policy - UK ETA Application Service";
-const description = "Read the eVisa ETA cookie policy to understand how we use cookies on our UK Electronic Travel Authorisation application platform.";
+const description = "Read the Evisa ETA cookie policy to understand how we use cookies on our UK Electronic Travel Authorisation application platform.";
 const url = "https://evisa-eta.co.uk/cookie-policy";
 
 export const metadata: Metadata = {

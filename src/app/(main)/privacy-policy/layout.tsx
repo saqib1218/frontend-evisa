@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { BreadcrumbSchema } from "@/components/StructuredData/BreadcrumbSchema";
 
 const title = "Privacy Policy - UK ETA Application Service";
-const description = "Read the eVisa ETA privacy policy to understand how we handle your personal data during your UK Electronic Travel Authorisation application.";
+const description = "Read the Evisa ETA privacy policy to understand how we handle your personal data during your UK Electronic Travel Authorisation application.";
 const url = "https://evisa-eta.co.uk/privacy-policy";
 
 export const metadata: Metadata = {

@@ -57,7 +57,7 @@ export default function CookiePolicyPage() {
             Last updated: September 5, 2026
           </p>
           <p style={{ ...bodyStyle, marginBottom: "24px" }}>
-            This Cookie Policy explains how Evisaeta (&quot;we,&quot; &quot;us,&quot; &quot;our&quot;) uses cookies and similar tracking technologies on evisaeta.co.uk (the &quot;Website&quot;). By continuing to use our Website, you agree to our use of cookies as described in this policy, unless you disable them as explained below.
+            This Cookie Policy explains how Evisa ETA (&quot;we,&quot; &quot;us,&quot; &quot;our&quot;) uses cookies and similar tracking technologies on evisa-eta.co.uk (the &quot;Website&quot;). By continuing to use our Website, you agree to our use of cookies as described in this policy, unless you disable them as explained below.
           </p>
 
           <h2 className="md:!text-[24px]" style={{ ...headingStyle, marginTop: "24px" }}>What Are Cookies?</h2>

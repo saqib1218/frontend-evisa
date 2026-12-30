@@ -88,6 +88,7 @@ export const api = {
     processingType: string;
     confirmInfo: boolean;
     privacyNotice: boolean;
+    paymentConsent?: { agreedAt: string; orderRef: string } | null;
   }): Promise<{ url: string }> {
     return request("/payments/create-checkout-session", {
       method: "POST",

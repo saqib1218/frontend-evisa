@@ -197,14 +197,14 @@ export default function TermsConditionsPage() {
           {/* Right: Content */}
           <div className="flex flex-col" style={{ flex: 1 }}>
             <p style={{ ...bodyStyle, marginBottom: "24px" }}>
-              Please read these Terms &amp; Conditions (&quot;Terms&quot;) carefully before using evisaeta.co.uk (the &quot;Website&quot;) or our application assistance services (the &quot;Services&quot;). By using our Website or Services, you agree to be bound by these Terms.
+              Please read these Terms &amp; Conditions (&quot;Terms&quot;) carefully before using evisa-eta.co.uk (the &quot;Website&quot;) or our application assistance services (the &quot;Services&quot;). By using our Website or Services, you agree to be bound by these Terms.
             </p>
 
             {/* About Us */}
             <div ref={(el) => { sectionRefs.current[0] = el; }} data-index={0} id={sections[0].id}>
               <h2 className="md:!text-[24px]" style={{ ...headingStyle, marginTop: "24px" }}>About Us</h2>
               <p style={{ ...bodyStyle, marginTop: "8px" }}>
-                Evisaeta is an independent, privately-operated travel assistance service. We are not a government agency, embassy, consulate, or law firm, and we are not affiliated with, endorsed by, or acting on behalf of the UK government or any government department. We assist applicants in completing and submitting UK Electronic Travel Authorisation (ETA) applications correctly. All final decisions regarding travel authorization are made solely by the relevant government authority.
+                Evisa ETA is an independent, privately-operated travel assistance service. We are not a government agency, embassy, consulate, or law firm, and we are not affiliated with, endorsed by, or acting on behalf of the UK government or any government department. We assist applicants in completing and submitting UK Electronic Travel Authorisation (ETA) applications correctly. All final decisions regarding travel authorization are made solely by the relevant government authority.
               </p>
               <p style={{ ...bodyStyle, marginTop: "8px" }}>
                 You may apply for a UK ETA directly through the official UK government website without using our Services. Our fee is charged for our review, guidance, and assistance, and is separate from any government application fee.
@@ -291,7 +291,7 @@ export default function TermsConditionsPage() {
             <div ref={(el) => { sectionRefs.current[8] = el; }} data-index={8} id={sections[8].id}>
               <h2 className="md:!text-[24px]" style={{ ...headingStyle, marginTop: "24px" }}>Intellectual Property</h2>
               <p style={{ ...bodyStyle, marginTop: "8px" }}>
-                All content on this Website, including text, graphics, logos, and design, is the property of Evisaeta or its licensors and is protected by applicable intellectual property laws. You may not copy, reproduce, or distribute any part of this Website without our prior written consent.
+                All content on this Website, including text, graphics, logos, and design, is the property of Evisa ETA or its licensors and is protected by applicable intellectual property laws. You may not copy, reproduce, or distribute any part of this Website without our prior written consent.
               </p>
             </div>
 

@@ -54,26 +54,17 @@ export default function RefundPolicyPage() {
       <div className="mx-auto px-4 md:!px-10 md:!pt-[120px] md:!pb-[120px]" style={{ maxWidth: "1440px", paddingTop: "48px", paddingBottom: "48px" }}>
         <div className="mx-auto" style={{ maxWidth: "968px" }}>
           <p style={{ fontSize: "14px", fontWeight: 400, color: "var(--muted)", marginBottom: "16px" }}>
-            Last updated: September 5, 2026
+            Last updated: 31 December 2026
           </p>
           <p style={{ ...bodyStyle, marginBottom: "24px" }}>
-            This Refund Policy explains when and how you may request a refund for services provided by Evisaeta (&quot;we,&quot; &quot;us,&quot; &quot;our&quot;) through evisaeta.co.uk (the &quot;Website&quot;). By using our Services, you agree to the terms outlined below.
+            This service is run by Avenza Solutions LTD (Company No. 17412830). We are a private company, not the UK Government.
           </p>
 
-          <h2 className="md:!text-[24px]" style={{ ...headingStyle, marginTop: "24px" }}>Our Service Fee</h2>
-          <p style={{ ...bodyStyle, marginTop: "8px" }}>
-            Our fee covers the guidance, review, and submission assistance we provide for your UK ETA application. This fee is separate from any government application fee, where applicable, and is charged for the work performed by our team regardless of the final outcome of your application.
-          </p>
-
-          <h2 className="md:!text-[24px]" style={{ ...headingStyle, marginTop: "24px" }}>When You Are Eligible for a Refund</h2>
-          <p style={{ ...bodyStyle, marginTop: "8px" }}>
-            You may be eligible for a full or partial refund if:
-          </p>
+          <h2 className="md:!text-[24px]" style={{ ...headingStyle, marginTop: "24px" }}>What You Pay</h2>
           <div style={{ marginTop: "8px", display: "flex", flexDirection: "column", gap: "8px" }}>
             {[
-              "We made an error in submitting your application that directly caused a rejection",
-              "Your payment was charged in duplicate or in error",
-              "You cancel your request before your application has been reviewed and submitted to the relevant government authority",
+              "Government ETA fee: £20",
+              "Our service fee: Depends on your selected package",
             ].map((item, i) => (
               <div key={i} className="flex items-start" style={{ gap: "8px" }}>
                 <span style={{ width: "4px", height: "4px", borderRadius: "50%", background: "var(--text-body)", flexShrink: 0, marginTop: "8px", marginLeft: "12px" }} />
@@ -82,37 +73,16 @@ export default function RefundPolicyPage() {
             ))}
           </div>
 
-          <h2 className="md:!text-[24px]" style={{ ...headingStyle, marginTop: "24px" }}>When You Are Not Eligible for a Refund</h2>
+          <h2 className="md:!text-[24px]" style={{ ...headingStyle, marginTop: "24px" }}>Before We Submit Your Application</h2>
           <p style={{ ...bodyStyle, marginTop: "8px" }}>
-            Refunds are generally not available in the following situations:
-          </p>
-          <div style={{ marginTop: "8px", display: "flex", flexDirection: "column", gap: "8px" }}>
-            {[
-              "Your application was submitted correctly, but was rejected, delayed, or refused by the relevant government authority for reasons outside our control (e.g. eligibility, background checks, or incomplete disclosures by the applicant)",
-              "You provided false, inaccurate, or incomplete information that led to a rejection",
-              "You changed your mind after your application had already been reviewed and submitted",
-              "You no longer intend to travel, but your application was processed correctly",
-              "Delays caused by the government authority\u2019s own processing times",
-            ].map((item, i) => (
-              <div key={i} className="flex items-start" style={{ gap: "8px" }}>
-                <span style={{ width: "4px", height: "4px", borderRadius: "50%", background: "var(--text-body)", flexShrink: 0, marginTop: "8px", marginLeft: "12px" }} />
-                <span style={{ ...bodyStyle }}>{item}</span>
-              </div>
-            ))}
-          </div>
-          <p style={{ ...bodyStyle, marginTop: "8px" }}>
-            Because approval decisions are made solely by the relevant government authority and not by us, we cannot offer refunds based on application outcomes once your application has been correctly submitted.
+            You can cancel and get a full refund of both fees.
           </p>
 
-          <h2 className="md:!text-[24px]" style={{ ...headingStyle, marginTop: "24px" }}>How to Request a Refund</h2>
-          <p style={{ ...bodyStyle, marginTop: "8px" }}>
-            To request a refund, contact us.
-          </p>
+          <h2 className="md:!text-[24px]" style={{ ...headingStyle, marginTop: "24px" }}>After We Submit Your Application</h2>
           <div style={{ marginTop: "8px", display: "flex", flexDirection: "column", gap: "8px" }}>
             {[
-              "Your full name and application reference number",
-              "The reason for your refund request",
-              "Any supporting information relevant to your request",
+              "The £20 government fee cannot be refunded.",
+              "Our service fee is not refunded, because our work is complete.",
             ].map((item, i) => (
               <div key={i} className="flex items-start" style={{ gap: "8px" }}>
                 <span style={{ width: "4px", height: "4px", borderRadius: "50%", background: "var(--text-body)", flexShrink: 0, marginTop: "8px", marginLeft: "12px" }} />
@@ -121,19 +91,48 @@ export default function RefundPolicyPage() {
             ))}
           </div>
 
-          <h2 className="md:!text-[24px]" style={{ ...headingStyle, marginTop: "24px" }}>Refund Processing</h2>
+          <h2 className="md:!text-[24px]" style={{ ...headingStyle, marginTop: "24px" }}>If We Make a Mistake</h2>
+          <div style={{ marginTop: "8px", display: "flex", flexDirection: "column", gap: "8px" }}>
+            {[
+              "If our mistake causes your application to be refused, we will refund both fees in full.",
+              "If you were charged twice or by mistake, we will refund the extra payment in full.",
+            ].map((item, i) => (
+              <div key={i} className="flex items-start" style={{ gap: "8px" }}>
+                <span style={{ width: "4px", height: "4px", borderRadius: "50%", background: "var(--text-body)", flexShrink: 0, marginTop: "8px", marginLeft: "12px" }} />
+                <span style={{ ...bodyStyle }}>{item}</span>
+              </div>
+            ))}
+          </div>
+
+          <h2 className="md:!text-[24px]" style={{ ...headingStyle, marginTop: "24px" }}>If the Government Refuses or Delays Your Application</h2>
           <p style={{ ...bodyStyle, marginTop: "8px" }}>
-            Approved refunds will be processed back to your original payment method within 5-10 business days of approval. Processing times may vary depending on your bank or payment provider.
+            The government makes the decision, not us. Our fee is not refunded unless we made a mistake.
           </p>
 
-          <h2 className="md:!text-[24px]" style={{ ...headingStyle, marginTop: "24px" }}>Government Fees</h2>
+          <h2 className="md:!text-[24px]" style={{ ...headingStyle, marginTop: "24px" }}>Your 14-Day Right to Cancel</h2>
           <p style={{ ...bodyStyle, marginTop: "8px" }}>
-            If a government application fee was paid separately as part of your application, please note that such fees are non-refundable by us and are subject to the relevant government authority&apos;s own refund policy, if any.
+            You can normally cancel within 14 days of ordering. If you ask us to start straight away, you lose this right once we have submitted your application.
           </p>
 
-          <h2 className="md:!text-[24px]" style={{ ...headingStyle, marginTop: "24px" }}>Changes to This Policy</h2>
+          <h2 className="md:!text-[24px]" style={{ ...headingStyle, marginTop: "24px" }}>How to Ask for a Refund</h2>
           <p style={{ ...bodyStyle, marginTop: "8px" }}>
-            We may update this Refund Policy from time to time. Changes will be posted on this page with a revised &quot;Last updated&quot; date.
+            Email <a href="mailto:contact@evisa-eta.co.uk" style={{ color: "var(--primary)", fontWeight: 500 }}>contact@evisa-eta.co.uk</a> with your full name, order number and reason.
+          </p>
+          <div style={{ marginTop: "8px", display: "flex", flexDirection: "column", gap: "8px" }}>
+            {[
+              "We will reply with a decision within 3 working days.",
+              "Approved refunds are sent to your original payment method within 5 to 10 working days.",
+            ].map((item, i) => (
+              <div key={i} className="flex items-start" style={{ gap: "8px" }}>
+                <span style={{ width: "4px", height: "4px", borderRadius: "50%", background: "var(--text-body)", flexShrink: 0, marginTop: "8px", marginLeft: "12px" }} />
+                <span style={{ ...bodyStyle }}>{item}</span>
+              </div>
+            ))}
+          </div>
+
+          <h2 className="md:!text-[24px]" style={{ ...headingStyle, marginTop: "24px" }}>Your Legal Rights</h2>
+          <p style={{ ...bodyStyle, marginTop: "8px" }}>
+            This policy does not affect your legal rights.
           </p>
         </div>
       </div>

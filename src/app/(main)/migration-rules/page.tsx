@@ -57,12 +57,12 @@ export default function MigrationRulesPage() {
             Last updated: September 5, 2026
           </p>
           <p style={{ ...bodyStyle, marginBottom: "24px" }}>
-            This disclaimer applies to all information provided on evisaeta.co.uk (the &quot;Website&quot;) and through our application assistance services (the &quot;Services&quot;). Please read it carefully before using our Services.
+            This disclaimer applies to all information provided on evisa-eta.co.uk (the &quot;Website&quot;) and through our application assistance services (the &quot;Services&quot;). Please read it carefully before using our Services.
           </p>
 
           <h2 className="md:!text-[24px]" style={{ ...headingStyle, marginTop: "24px" }}>Independent Service</h2>
           <p style={{ ...bodyStyle, marginTop: "8px" }}>
-            Evisaeta is an independent, privately-operated service. We are not a government department, embassy, consulate, or agency of the UK government or any other government. We are not affiliated with, endorsed by, or acting under the authority of any government body. References to &quot;UK ETA&quot; or similar terms on this Website relate to the official Electronic Travel Authorisation scheme operated by the UK government, which we assist applicants in applying for.
+            Evisa ETA is an independent, privately-operated service. We are not a government department, embassy, consulate, or agency of the UK government or any other government. We are not affiliated with, endorsed by, or acting under the authority of any government body. References to &quot;UK ETA&quot; or similar terms on this Website relate to the official Electronic Travel Authorisation scheme operated by the UK government, which we assist applicants in applying for.
           </p>
 
           <h2 className="md:!text-[24px]" style={{ ...headingStyle, marginTop: "24px" }}>No Legal or Immigration Advice</h2>

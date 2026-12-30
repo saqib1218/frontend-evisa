@@ -143,7 +143,7 @@ export default function AboutPage() {
                 marginTop: "12px",
               }}
             >
-              We built <span style={{ color: "var(--primary)", fontWeight: 700 }}>Evisaeta</span> because many travellers were getting stuck or confused by small mistakes they didn&apos;t know they&apos;d made. So now a member of our team checks your details before we submit your application for you.
+              We built <span style={{ color: "var(--primary)", fontWeight: 700 }}>Evisa ETA</span> because many travellers were getting stuck or confused by small mistakes they didn&apos;t know they&apos;d made. So now a member of our team checks your details before we submit your application for you.
             </p>
 
             {/* Tick items */}
@@ -333,7 +333,7 @@ export default function AboutPage() {
                   marginTop: "12px",
                 }}
               >
-                What Makes <span style={{ color: "var(--primary)" }}>Evisaeta</span> Different
+                What Makes <span style={{ color: "var(--primary)" }}>Evisa ETA</span> Different
               </h2>
               <p
                 className="md:!text-[16px] md:!leading-[150%] md:!tracking-[-0.01em]"
